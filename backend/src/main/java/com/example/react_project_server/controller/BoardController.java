@@ -1,8 +1,9 @@
 package com.example.react_project_server.controller;
 
+import com.example.react_project_server.dto.BoardRequest;
 import com.example.react_project_server.entity.Board;
 import com.example.react_project_server.service.BoardService;
-import jakarta.servlet.http.HttpSession;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,19 +17,9 @@ public class BoardController {
 
     //게시글 추가
     @PostMapping("/insert")
-    public Board insert(@RequestBody Board board, HttpSession session){
-        Long loginId = (Long) session.getAttribute("loginId");
-
-        String loginName = (String) session.getAttribute("loginName");
-
-        if(loginId == null){
-            return null;
-        }
-        board.setId(null);
-        board.setWriterId(loginId);
-        board.setWriterName(loginName);
-
-        return boardService.insert(board);
+    public Board insert(@Valid @RequestBody BoardRequest request,
+                        @SessionAttribute Long loginId, @SessionAttribute String loginName){
+        return boardService.insert(request, loginId, loginName);
     }
     //게시글 전체보기
     @GetMapping("/list")
@@ -42,31 +33,13 @@ public class BoardController {
     }
     //게시글 수정
     @PutMapping("/update/{id}")
-    public Board update(@PathVariable Long id, @RequestBody Board board, HttpSession session){
-        Long loginId = (Long) session.getAttribute("loginId");
-
-        if(loginId == null){
-            return null;
-        }
-        return boardService.update(id,board,loginId);
+    public Board update(@PathVariable Long id, @Valid @RequestBody BoardRequest request,
+                        @SessionAttribute Long loginId){
+        return boardService.update(id, request, loginId);
     }
     //게시글 삭제
     @DeleteMapping("/delete/{id}")
-    public boolean delete(@PathVariable Long id, HttpSession session){
-        Long loginId = (Long) session.getAttribute("loginId");
-
-        if(loginId == null){
-            return false;
-        }
-        return boardService.delete(id,loginId);
-    }
-    // 현재 로그인한 회원 ID 조회
-    @GetMapping("/my-id")
-    public Long myId(HttpSession session) {
-
-        Long loginId =
-                (Long) session.getAttribute("loginId");
-
-        return loginId;
+    public boolean delete(@PathVariable Long id, @SessionAttribute Long loginId){
+        return boardService.delete(id, loginId);
     }
 }
