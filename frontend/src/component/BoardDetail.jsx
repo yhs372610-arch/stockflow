@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
 
+import { errorMessage } from "../api";
 import "./Board.css";
 
 function BoardDetail() {
@@ -25,8 +26,6 @@ function BoardDetail() {
   // 게시글 및 로그인 회원 조회
   useEffect(() => {
 
-    setLoading(true);
-
     axios.get("/api/boards/" + id)
       .then((res) => {
 
@@ -42,7 +41,7 @@ function BoardDetail() {
       })
       .catch((err) => {
         console.log(err);
-        alert("게시글 조회에 실패했습니다.");
+        alert(errorMessage(err));
       })
       .finally(() => {
         setLoading(false);
@@ -103,7 +102,7 @@ function BoardDetail() {
       })
       .catch((err) => {
         console.log(err);
-        alert("게시글 수정에 실패했습니다.");
+        alert(errorMessage(err));
       });
   };
 
@@ -136,7 +135,7 @@ function BoardDetail() {
       })
       .catch((err) => {
         console.log(err);
-        alert("게시글 삭제에 실패했습니다.");
+        alert(errorMessage(err));
       });
   };
 
@@ -183,6 +182,7 @@ function BoardDetail() {
                 value={formData.content}
                 onChange={formDataChange}
                 rows="10"
+                maxLength="5000"
                 required
               />
             </div>

@@ -1,0 +1,64 @@
+.movement-form {
+  display: flex;
+  gap: 10px;
+}
+
+.movement-form select,
+.movement-form input {
+  padding: 11px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: white;
+  font-size: 14px;
+}
+
+.movement-form button {
+  padding: 11px 24px;
+  background: #2458cf;
+  border: none;
+  border-radius: 7px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.movement-form button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.movement-message {
+  padding: 12px 16px;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.movement-message.ok {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.movement-message.fail {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.movement-table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.movement-table th,
+.movement-table td {
+  padding: 12px;
+  border-bottom: 1px solid #edf2f7;
+  text-align: left;
+}
+
+.movement-table th {
+  color: #64748b;
+  font-weight: 600;
+}

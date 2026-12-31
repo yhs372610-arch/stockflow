@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import axios from 'axios'
 
+import { errorMessage } from '../api'
 import './Board.css'
 import { useNavigate } from 'react-router-dom'
 
@@ -14,6 +15,7 @@ function BoardList() {
         .then((res)=>{
             setBoards(res.data)
         })
+        .catch((err)=>alert(errorMessage(err)))
     }
     useEffect(()=>{
         getBoards();
