@@ -1,0 +1,11 @@
+node_modules/
+dist/
+build/
+.gradle/
+.idea/
+*.iml
+.env
+.env.*
+!.env.example
+*.log
+/private/

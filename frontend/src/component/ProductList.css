@@ -1,0 +1,117 @@
+.product-list-card {
+  padding: 34px;
+  background: white;
+  border: 1px solid #e4e9f2;
+  border-radius: 14px;
+}
+
+.list-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.list-header h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.list-description {
+  margin: 0;
+  color: #748094;
+  font-size: 13px;
+}
+
+.product-count {
+  padding: 8px 14px;
+  background: #eff6ff;
+  border-radius: 20px;
+  color: #1d4ed8;
+  font-size: 13px;
+}
+
+.search-area {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.search-area input {
+  width: 100%;
+  max-width: 440px;
+  height: 45px;
+  padding: 0 15px;
+  border: 1px solid #d7dfeb;
+  border-radius: 8px;
+  outline: none;
+}
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.product-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.product-table th {
+  padding: 16px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  color: #64748b;
+  text-align: left;
+}
+
+.product-table td {
+  padding: 17px 16px;
+  border-bottom: 1px solid #edf2f7;
+  color: #475569;
+}
+
+.product-table tbody tr:hover {
+  background: #f8fbff;
+}
+
+.product-name-btn {
+  padding: 4px 0;
+  border: none;
+  background: transparent;
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.product-name-btn:hover {
+  color: #2563eb;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-badge.normal {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.status-badge.shortage {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.empty-message {
+  padding: 45px !important;
+  text-align: center;
+  color: #94a3b8;
+}

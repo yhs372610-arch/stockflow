@@ -1,0 +1,134 @@
+.detail-card {
+  padding: 34px;
+  background: white;
+  border: 1px solid #e4e9f2;
+  border-radius: 14px;
+}
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.detail-header h2 {
+  margin: 0 0 10px;
+  font-size: 23px;
+}
+
+.detail-header p {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.detail-section {
+  margin-top: 30px;
+}
+
+.detail-section h3 {
+  margin-bottom: 20px;
+  font-size: 17px;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px 0;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.detail-item span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.detail-item strong {
+  font-size: 15px;
+}
+
+.detail-stock-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.detail-stock-box {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 25px;
+  background: #f3f7fd;
+  border: 1px solid #e1e9f5;
+  border-radius: 10px;
+}
+
+.detail-stock-box span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.detail-stock-box strong {
+  color: #1d4ed8;
+  font-size: 28px;
+}
+
+.detail-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 35px;
+  padding-top: 25px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.detail-back-btn,
+.detail-edit-btn,
+.detail-delete-btn {
+  padding: 12px 24px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.detail-back-btn {
+  background: white;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+}
+
+.detail-edit-btn {
+  background: #2458cf;
+  border: 1px solid #2458cf;
+  color: white;
+}
+
+.detail-delete-btn {
+  background: white;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+}
+
+.detail-delete-btn:hover {
+  background: #fef2f2;
+}
+
+@media (max-width: 850px) {
+  .detail-grid,
+  .detail-stock-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-buttons {
+    flex-wrap: wrap;
+  }
+}

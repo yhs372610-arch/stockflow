@@ -1,0 +1,208 @@
+.board-card {
+  background: white;
+  padding: 30px;
+  border: 1px solid #e4e9f2;
+  border-radius: 12px;
+}
+
+.board-card h2 {
+  margin: 0 0 12px;
+  font-size: 21px;
+  color: #17243b;
+}
+
+/* 게시판 제목 영역 */
+.board-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.board-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* 검색 */
+.board-search {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.board-search input {
+  flex: 1;
+  min-width: 0;
+  height: 43px;
+  padding: 0 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+}
+
+.board-search button {
+  padding: 0 15px;
+  background: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+/* 테이블 */
+.board-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.board-table th {
+  padding: 15px;
+  background: #f8fafc;
+  color: #64748b;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+}
+
+.board-table td {
+  padding: 16px 15px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.board-table th:first-child,
+.board-table td:first-child {
+  width: 80px;
+}
+
+.board-table th:last-child,
+.board-table td:last-child {
+  width: 130px;
+}
+
+.board-title-btn {
+  background: transparent;
+  border: none;
+  color: #17243b;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+
+.board-title-btn:hover {
+  color: #2458b8;
+}
+
+.board-empty {
+  text-align: center;
+  padding: 45px !important;
+  color: #94a3b8;
+}
+
+/* 작성 / 수정 폼 */
+.board-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.board-form-group label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.board-form-group input,
+.board-form-group textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 14px;
+}
+
+.board-form-group textarea {
+  resize: vertical;
+  line-height: 1.7;
+}
+
+/* 상세보기 */
+.board-detail-header {
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.board-detail-header h2 {
+  margin-bottom: 12px;
+}
+
+.board-detail-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.board-content {
+  min-height: 230px;
+  padding: 25px 0;
+  font-size: 14px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 버튼 */
+.board-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.board-primary-btn,
+.board-secondary-btn,
+.board-delete-btn {
+  padding: 11px 20px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.board-primary-btn {
+  background: #2458b8;
+  color: white;
+  border: 1px solid #2458b8;
+}
+
+.board-primary-btn:hover {
+  background: #1948ae;
+}
+
+.board-secondary-btn {
+  background: white;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+.board-delete-btn {
+  background: white;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+
+.board-delete-btn:hover {
+  background: #fef2f2;
+}
+
+@media (max-width: 700px) {
+  .board-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .board-card {
+    padding: 20px;
+  }
+}

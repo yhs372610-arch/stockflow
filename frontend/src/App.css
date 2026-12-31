@@ -1,0 +1,228 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Malgun Gothic", Arial, sans-serif;
+  background: #f4f7fb;
+  color: #1e293b;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* 사이드바 */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 240px;
+  min-width: 240px;
+  padding: 28px 16px;
+  background: #17243b;
+  color: #d6deec;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 12px 48px;
+  color: white;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.logo-icon {
+  color: #60a5fa;
+  font-size: 30px;
+}
+
+.menu-title {
+  margin: 26px 14px 12px;
+  color: #8292ac;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+.sidebar .menu-item {
+  display: block;
+  width: 100%;
+  padding: 14px 18px;
+  margin-bottom: 6px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: #d6deec;
+  text-align: left;
+  font-size: 14px;
+}
+
+.sidebar button.menu-item {
+  cursor: pointer;
+}
+
+.sidebar button.menu-item:not(.active):hover {
+  background: #233650;
+}
+
+.sidebar button.menu-item.active {
+  background: #2458b8;
+  color: white;
+  font-weight: bold;
+}
+
+/* 메인 화면 */
+.main-area {
+  flex: 1;
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+  padding: 0 36px;
+  background: white;
+  border-bottom: 1px solid #e4e9f2;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.user-info {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: normal;
+}
+
+.content {
+  max-width: 1180px;
+  padding: 36px;
+}
+
+
+/* 계정 카드 */
+.account-card {
+  margin-top: auto;
+  padding: 14px;
+
+  background: #233550;
+  border: 1px solid #304563;
+  border-radius: 10px;
+}
+
+/* 프로필 영역 */
+.account-profile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+/* 이름 첫 글자 */
+.account-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+
+  background: #2458b8;
+  border-radius: 10px;
+
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+/* 이름 및 상태 */
+.account-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.account-name {
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 로그인 상태 */
+.account-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #cbd5e1;
+  font-size: 11px;
+}
+
+/* 초록색 로그인 표시 */
+.status-dot {
+  width: 7px;
+  height: 7px;
+
+  background: #4ade80;
+  border-radius: 50%;
+}
+
+/* 구분선 */
+.account-divider {
+  height: 1px;
+  margin: 14px 0;
+  background: #40516d;
+}
+
+/* 로그아웃 버튼 */
+.sidebar .account-logout {
+  display: block;
+  width: 100%;
+  padding: 10px;
+
+  background: transparent;
+  border: 1px solid #50627c;
+  border-radius: 7px;
+
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+
+  cursor: pointer;
+}
+
+/* 마우스를 올렸을 때 */
+.sidebar .account-logout:hover {
+  background: #334967;
+  color: white;
+}
+
+
+@media (max-width: 850px) {
+  .sidebar {
+    width: 180px;
+    min-width: 180px;
+  }
+
+  .content {
+    padding: 20px;
+  }
+}
