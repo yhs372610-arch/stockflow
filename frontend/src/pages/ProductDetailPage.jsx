@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 
+import { errorMessage } from "../api";
 import ProductDetail from "../component/ProductDetail";
 
 function ProductDetailPage({ getProducts }) {
@@ -18,7 +19,11 @@ function ProductDetailPage({ getProducts }) {
       .then((res) => {
         setProduct(res.data);
       })
-  }, [id]);
+      .catch((err) => {
+        alert(errorMessage(err));
+        navigate("/products");
+      });
+  }, [id, navigate]);
 
   // 목록으로 이동
   const goList = () => {
@@ -49,10 +54,15 @@ function ProductDetailPage({ getProducts }) {
 
           getProducts();
           navigate("/products");
-        } else {
-          alert("상품을 찾을 수 없습니다.");
         }
-      });
+      })
+      .catch((err) => alert(errorMessage(err)));
+  };
+
+  // 입출고 후 화면의 재고와 목록을 새 값으로 맞춘다
+  const stockChanged = (quantity) => {
+    setProduct((prev) => ({ ...prev, quantity }));
+    getProducts();
   };
 
   // 상품을 아직 불러오지 못한 경우
@@ -65,6 +75,7 @@ function ProductDetailPage({ getProducts }) {
       backToList={goList}
       startEdit={goEdit}
       deleteProduct={deleteProduct}
+      stockChanged={stockChanged}
     />
   );
 }

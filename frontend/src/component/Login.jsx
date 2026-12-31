@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
+import { errorMessage } from "../api";
 import "./Auth.css";
 
 function Login({ setLoginName }) {
@@ -39,10 +40,9 @@ function Login({ setLoginName }) {
               alert("로그인되었습니다.");
               navigate("/products");
             });
-        } else {
-          alert("아이디 또는 비밀번호가 틀렸습니다.");
         }
       })
+      .catch((err) => alert(errorMessage(err)));
   };
 
   return (

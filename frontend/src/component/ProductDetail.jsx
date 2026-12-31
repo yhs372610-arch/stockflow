@@ -1,6 +1,7 @@
+import StockMovement from "./StockMovement";
 import "./ProductDetail.css";
 
-function ProductDetail({product,backToList,startEdit,deleteProduct})
+function ProductDetail({product,backToList,startEdit,deleteProduct,stockChanged})
 {
   return (
     <div className="detail-card">
@@ -75,6 +76,8 @@ function ProductDetail({product,backToList,startEdit,deleteProduct})
 
         </div>
       </div>
+
+      <StockMovement productId={product.id} onChanged={stockChanged}/>
 
       <div className="detail-buttons">
 

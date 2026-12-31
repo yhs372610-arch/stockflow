@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
+import { errorMessage } from "../api";
 import "./Board.css";
 
 function BoardWrite() {
@@ -52,7 +53,7 @@ function BoardWrite() {
       })
       .catch((err) => {
         console.log(err);
-        alert("게시글 등록에 실패했습니다.");
+        alert(errorMessage(err));
       });
   };
 
@@ -84,6 +85,7 @@ function BoardWrite() {
             value={formData.content}
             onChange={formDataChange}
             rows="10"
+            maxLength="5000"
             required
           />
         </div>

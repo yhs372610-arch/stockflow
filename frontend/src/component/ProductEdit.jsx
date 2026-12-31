@@ -63,7 +63,7 @@ function ProductEdit({product,updateProduct,cancelEdit}) {
           <div className="edit-group">
             <label>상품코드</label>
 
-            <input type="text" value={product.sku}/>
+            <input type="text" value={product.sku} readOnly/>
           </div>
 
           <div className="edit-group">
@@ -117,11 +117,12 @@ function ProductEdit({product,updateProduct,cancelEdit}) {
           </div>
 
           <div className="edit-group">
-            <label>현재 재고 수량</label>
+            <label>현재 재고 수량(입출고로 변경)</label>
 
             <input
               type="number"
               value={product.quantity}
+              readOnly
             />
           </div>
 

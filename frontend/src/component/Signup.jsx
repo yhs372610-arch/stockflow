@@ -1,7 +1,8 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom';
 import axios from "axios"
 
+import { errorMessage } from "../api"
 import './Auth.css'
 
 function Signup() {
@@ -29,10 +30,9 @@ function Signup() {
             if(res.data === "success"){
                 alert("회원가입이 완료되었습니다.");
                 navigate("/login")
-            }else{
-                alert("이미 사용 중인 아이디 입니다.")
             }
         })
+        .catch((err)=>alert(errorMessage(err)))
     }
   return (
     <div className='auth-container'>
@@ -44,7 +44,7 @@ function Signup() {
                 <input type='text' name='username' onChange={formDataChange} value={formData.username}/>
             </div>
             <div className='auth-group'>
-                <label>비밀번호</label>
+                <label>비밀번호(영문, 숫자, 기호 8~64자)</label>
                 <input type='password' name='password' onChange={formDataChange} value={formData.password}/>
             </div>
             <div className='auth-group'>

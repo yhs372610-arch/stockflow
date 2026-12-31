@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 
-import {BrowserRouter,Routes,Route,useNavigate} from "react-router-dom";
+import {BrowserRouter,Navigate,Routes,Route,useLocation,useNavigate} from "react-router-dom";
 
 import Login from "./component/Login";
 import Signup from "./component/Signup";
@@ -18,30 +18,31 @@ import BoardWrite from "./component/BoardWrite";
 import BoardDetail from "./component/BoardDetail";
 
 
+import { errorMessage } from "./api";
 import "./App.css";
 
 function StockFlowLayout({products,getProducts,insertProduct,loginName,setLoginName}) {
 
   const navigate = useNavigate();
 
-  const [menu, setMenu] = useState("list");
+  // 주소에 맞춰 메뉴를 표시하므로 새로고침해도 어긋나지 않는다
+  const { pathname } = useLocation();
+  const menu = pathname.startsWith("/board") ? "board"
+    : pathname === "/products/new" ? "insert" : "list";
 
   // 전체 재고 페이지
   const goList = () => {
-    setMenu("list");
     getProducts();
     navigate("/products");
   };
 
   // 상품 추가 페이지
   const goInsert = () => {
-    setMenu("insert");
     navigate("/products/new");
   };
 
   // 업무 게시판으로 이동
 const goBoard = () => {
-  setMenu("board");
   navigate("/board");
 };
 
@@ -57,6 +58,7 @@ const goBoard = () => {
           navigate("/login");
         }
       })
+      .catch((err) => alert(errorMessage(err)));
   };
 
   return (
@@ -64,7 +66,7 @@ const goBoard = () => {
 
       <aside className="sidebar">
 
-        <div className="sidebar-logo">
+        <div className="logo">
           <span className="logo-icon">⬡</span>
           <span>StockFlow</span>
         </div>
@@ -173,6 +175,9 @@ const goBoard = () => {
   path="/board/:id"
   element={<BoardDetail />}
 />
+
+{/* 로그인한 상태로 /login 등 없는 주소에 오면 재고 목록으로 보낸다 */}
+<Route path="*" element={<Navigate to="/products" replace />}/>
           </Routes>
         </main>
       </div>
@@ -186,6 +191,17 @@ function App() {
 
   const [loginName, setLoginName] = useState("");
 
+  // 로그인 상태를 서버에 확인하는 중인지 여부
+  const [checking, setChecking] = useState(true);
+
+  // 새로고침해도 세션이 살아 있으면 로그인 상태를 되살린다
+  useEffect(() => {
+    axios.get("/api/members/me")
+      .then((res) => setLoginName(res.data))
+      .catch((err) => console.log(err))
+      .finally(() => setChecking(false));
+  }, []);
+
   // 전체 보기
   const getProducts = () => {
 
@@ -193,7 +209,15 @@ function App() {
       .then((res) => {
         setProducts(res.data);
       })
+      .catch((err) => alert(errorMessage(err)));
   };
+
+  // 로그인하면 바로 재고 목록을 불러온다
+  useEffect(() => {
+    if (loginName !== "") {
+      getProducts();
+    }
+  }, [loginName]);
 
   // 상품 추가
   const insertProduct = (newData, resetForm) => {
@@ -204,7 +228,12 @@ function App() {
         resetForm();
         getProducts();
       })
+      .catch((err) => alert(errorMessage(err)));
   };
+
+  if (checking) {
+    return null;
+  }
 
   return (
     <BrowserRouter>

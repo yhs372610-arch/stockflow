@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 
+import { errorMessage } from "../api";
 import ProductEdit from "../component/ProductEdit";
 
 function ProductEditPage({ getProducts }) {
@@ -18,24 +19,24 @@ function ProductEditPage({ getProducts }) {
       .then((res) => {
         setProduct(res.data);
       })
-  }, [id]);
+      .catch((err) => {
+        alert(errorMessage(err));
+        navigate("/products");
+      });
+  }, [id, navigate]);
 
   // 상품 수정
   const updateProduct = (productId, newData) => {
 
     axios.put("/api/products/update/" + productId, newData)
-      .then((res) => {
-
-        if (res.data === null) {
-          alert("상품을 찾을 수 없습니다.");
-          return;
-        }
+      .then(() => {
 
         alert("상품이 수정되었습니다.");
 
         getProducts();
         navigate("/products/" + productId);
       })
+      .catch((err) => alert(errorMessage(err)));
   };
 
   // 수정 취소
