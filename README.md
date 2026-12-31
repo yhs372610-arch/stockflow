@@ -140,7 +140,7 @@ docs/       README 이미지
 
 ### 5. 같은 아이디로 동시에 가입하면 서버 오류가 남
 
-- **증상:** 20건을 동시에 보내면 1명만 저장됐지만 9건이 500 오류를 받았습니다.
+- **증상:** 20건을 동시에 보내면 1명만 저장됐지만, 겹치는 시점에 따라 최대 9건이 500 오류를 받았습니다.
 - **원인:** 여러 요청이 중복 확인을 함께 통과한 뒤 DB의 UNIQUE 제약에서 실패했고, 그 예외를 처리하지 않았습니다.
 - **해결:** [GlobalExceptionHandler](backend/src/main/java/com/example/react_project_server/exception/GlobalExceptionHandler.java)에서 제약 위반을 409로 바꿉니다.
 - **결과:** 1건은 성공하고 19건은 409를 받습니다. (15번)
@@ -226,7 +226,7 @@ cd backend
 
 ## 검증 결과
 
-[RiskVerificationTest](backend/src/test/java/com/example/react_project_server/RiskVerificationTest.java)는 HTTP 응답과 DB 값만 확인하므로 원본 코드에도 그대로 실행할 수 있습니다. 두 코드 모두 MySQL 8.0에서 돌렸습니다. 15번의 500 응답 수는 실행할 때마다 조금씩 다를 수 있습니다.
+[RiskVerificationTest](backend/src/test/java/com/example/react_project_server/RiskVerificationTest.java)는 HTTP 응답과 DB 값만 확인하므로 원본 코드에도 그대로 실행할 수 있습니다. 두 코드 모두 MySQL 8.0에서 돌렸습니다. 15번의 500 오류는 요청이 겹치는 시점에 따라 달라서, 수정 전 코드에서 첫 실행에는 9건, 두 번째 실행에는 0건이 나왔습니다.
 
 | 번호 | 검증 내용 | 수정 전 | 수정 후 |
 |---|---|---|---|
@@ -244,7 +244,7 @@ cd backend
 | 12 | 600자 게시글 | 500 | 저장됨 |
 | 13 | 비밀번호 없이 로그인 | 로그인 안 됨, 응답은 200 | 400 |
 | 14 | 빈 아이디로 가입 | 가입됨 | 400 |
-| 15 | 같은 아이디로 동시 가입 20건 | 1명 저장, 9건은 500 | 1건 성공, 19건은 409 |
+| 15 | 같은 아이디로 동시 가입 20건 | 1명 저장, 최대 9건은 500 | 1건 성공, 19건은 409 |
 | 16 | 같은 상품코드로 동시 등록 20건 | 1건 저장, 19건은 500 | 1건 성공, 19건은 409 |
 
 04, 05, 11, 13번은 데이터에는 문제가 없었고 응답 코드만 잘못됐던 항목입니다.
